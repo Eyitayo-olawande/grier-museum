@@ -35,6 +35,29 @@ export default async function HistoryPage() {
         </div>
       </section>
 
+      {/* TIMELINE */}
+      <section className={styles.timelineSection}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>Timeline of Grier House</h2>
+            <p className={styles.sectionDesc}>Select any milestone to expand it and read the full account</p>
+          </div>
+          <Timeline items={timeline} />
+        </div>
+      </section>
+
+      {/* ORIGINAL ART WORKS FROM THE MUSEUM */}
+      <ArtStrip start={3} />
+
+      {/* DIVIDER */}
+      <div className={styles.divider}>
+        <div className={styles.dividerInner}>
+          <div className={styles.dividerLine} />
+          <span className={styles.dividerLabel}>Articles</span>
+          <div className={styles.dividerLine} />
+        </div>
+      </div>
+
       {/* ARTICLES */}
       <section className={styles.articles}>
         <div className={styles.container}>
@@ -64,29 +87,6 @@ export default async function HistoryPage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ORIGINAL ART WORKS FROM THE MUSEUM */}
-      <ArtStrip start={3} />
-
-      {/* DIVIDER */}
-      <div className={styles.divider}>
-        <div className={styles.dividerInner}>
-          <div className={styles.dividerLine} />
-          <span className={styles.dividerLabel}>Interactive Timeline</span>
-          <div className={styles.dividerLine} />
-        </div>
-      </div>
-
-      {/* TIMELINE */}
-      <section className={styles.timelineSection}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Timeline of Grier House</h2>
-            <p className={styles.sectionDesc}>Select any milestone to expand it and read the full account</p>
-          </div>
-          <Timeline items={timeline} />
         </div>
       </section>
     </>

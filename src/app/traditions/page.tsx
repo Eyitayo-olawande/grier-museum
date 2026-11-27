@@ -75,6 +75,16 @@ export default async function TraditionsPage() {
                       <video src={`${video.url}#t=0.5`} controls preload="metadata" playsInline className={styles.audioPlayer} />
                     </figure>
                   ))}
+                  {featured.photos.length > 0 && (
+                    <div className={styles.tradPhotos}>
+                      {featured.photos.map((photo) => (
+                        <a key={photo.url} href={photo.url} target="_blank" rel="noopener">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={photo.thumb} alt={photo.alt} loading="lazy" className={styles.tradPhoto} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                   <Prose markdown={featured.body} className={styles.featuredDetail} />
                 </div>
               </div>
@@ -108,11 +118,21 @@ export default async function TraditionsPage() {
                 {tradition.era && <p className={styles.cardEra}>{tradition.era}</p>}
                 <p className={styles.cardDesc}>{tradition.description}</p>
 
-                {tradition.body && (
+                {(tradition.body || tradition.photos.length > 0) && (
                   <details className={styles.details}>
                     <summary className={styles.detailsSummary}>Read more</summary>
                     <div className={styles.detailsBody}>
                       <Prose markdown={tradition.body} />
+                      {tradition.photos.length > 0 && (
+                        <div className={styles.tradPhotos}>
+                          {tradition.photos.map((photo) => (
+                            <a key={photo.url} href={photo.url} target="_blank" rel="noopener">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={photo.thumb} alt={photo.alt} loading="lazy" className={styles.tradPhoto} />
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </details>
                 )}

@@ -190,19 +190,20 @@ export interface Tradition {
   icon: string;
   featured: boolean;
   order: number;
+  photos: Media[];
   audio?: Media;
   videos: Media[];
 }
 
 export const getTraditions = once(async () =>
   (
-    await collection<Omit<Tradition, 'audio' | 'videos'> & { audio?: StrapiMedia | null; videos?: StrapiMedia[] | null }>(
+    await collection<Omit<Tradition, 'audio' | 'videos' | 'photos'> & { audio?: StrapiMedia | null; videos?: StrapiMedia[] | null; photos?: StrapiMedia[] | null }>(
       'api::tradition.tradition',
       'traditions'
     )
   )
     .sort((a, b) => a.order - b.order)
-    .map<Tradition>((t) => ({ ...t, audio: toMedia(t.audio), videos: toMediaList(t.videos) }))
+    .map<Tradition>((t) => ({ ...t, audio: toMedia(t.audio), videos: toMediaList(t.videos), photos: toMediaList(t.photos) }))
 );
 
 /* ---------- Dare to Learn ---------- */
@@ -323,14 +324,16 @@ export interface MuseumPage {
   galleryImages: Media[];
   creatingTheMuseumTitle: string;
   creatingTheMuseumMedia: Media[];
+  sculpturePhotos: Media[];
 }
 
 export const getMuseumPage = once(async () => {
   const raw = await single<
-    Omit<MuseumPage, 'galleryImages' | 'creatingTheMuseumMedia' | 'introVideos'> & {
+    Omit<MuseumPage, 'galleryImages' | 'creatingTheMuseumMedia' | 'introVideos' | 'sculpturePhotos'> & {
       introVideos: StrapiMedia[] | null;
       galleryImages: StrapiMedia[] | null;
       creatingTheMuseumMedia: StrapiMedia[] | null;
+      sculpturePhotos: StrapiMedia[] | null;
     }
   >('api::museum-library-page.museum-library-page', 'museum-library-page');
   return raw
@@ -339,6 +342,7 @@ export const getMuseumPage = once(async () => {
         introVideos: toMediaList(raw.introVideos),
         galleryImages: toMediaList(raw.galleryImages),
         creatingTheMuseumMedia: toMediaList(raw.creatingTheMuseumMedia),
+        sculpturePhotos: toMediaList(raw.sculpturePhotos),
       }
     : null;
 });

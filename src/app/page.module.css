@@ -41,7 +41,17 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 16px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.heroWithVideo .heroEyebrow {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 767px) {
+  .eyebrowPart { display: block; }
+  .eyebrowDot { display: none; }
 }
 
 .heroTitle {

@@ -122,6 +122,29 @@ export default async function MuseumLibraryPage() {
         </section>
       )}
 
+      {/* CLASSIC SCULPTURE DISPLAY */}
+      {museum && museum.sculpturePhotos.length > 0 && (
+        <section className={styles.collections} id="sculpture-display">
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>Classic Sculpture Display</h2>
+              <p className={styles.sectionDesc}>A curated display of classic sculptures now on permanent exhibit at the Grier House Museum.</p>
+            </div>
+            <div className={styles.sculptureGrid}>
+              {museum.sculpturePhotos.map((m) => (
+                <figure key={m.url} className={styles.sculptureItem}>
+                  <a href={m.url} target="_blank" rel="noopener" className={styles.sculptureImgWrap}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.thumb} alt={m.alt} loading="lazy" className={styles.sculpturePhoto} />
+                  </a>
+                  {m.alt && <figcaption className={styles.sculptureCaption}>{m.alt}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ORIGINAL ART WORKS FROM THE MUSEUM */}
       <ArtStrip start={1} />
 
@@ -143,6 +166,9 @@ export default async function MuseumLibraryPage() {
               <h2 className={styles.artistTitle}>Mr Chinedu Immanuel</h2>
               <p className={styles.artistBody}>
                 Mr Chinedu Immanuel, collaborating with Dele Olusanya &lsquo;65, created the evocative oil portraits of notable Griersons now on permanent display at the Grier House Museum. He is shown here in his studio at Aguda, Lagos — October 2026.
+              </p>
+              <p className={styles.artistContact}>
+                Contact Telephone +234-902-022-2412
               </p>
             </div>
           </div>

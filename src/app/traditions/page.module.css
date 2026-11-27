@@ -191,3 +191,14 @@
   font-size: 13px; font-weight: 800; color: var(--slate-dark); margin-bottom: 8px;
 }
 .audioPlayer { width: 100%; display: block; }
+
+/* Tradition photos (trophy, cup of unity, etc.) */
+.tradPhotos {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+}
+.tradPhoto {
+  width: 140px; height: 140px; object-fit: cover; border-radius: 4px; display: block;
+}
+@media (max-width: 767px) {
+  .tradPhoto { width: 100px; height: 100px; }
+}

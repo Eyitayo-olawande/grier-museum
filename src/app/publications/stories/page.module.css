@@ -1,5 +1,5 @@
 /* STORIES OF GRIERSONS */
-.hero { background: #5C3317; color: #fff; }
+.hero { background: #800000; color: #fff; }
 .heroInner { max-width: var(--container); margin: 0 auto; padding: 48px var(--gutter) 44px; }
 .backLink { display: inline-block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); text-decoration: none; margin-bottom: 16px; transition: color .15s; }
 .backLink:hover { color: rgba(255,255,255,.85); }
@@ -12,7 +12,7 @@
 /* STORIES */
 .stories { background: var(--bg-page); padding: 52px 0; }
 .sectionHeader { margin-bottom: 24px; }
-.sectionTitle { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #5C3317; margin-bottom: 4px; }
+.sectionTitle { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #800000; margin-bottom: 4px; }
 .sectionDesc { font-size: 12px; color: var(--text-muted); }
 
 .storiesList { display: flex; flex-direction: column; gap: 0; }
@@ -26,7 +26,7 @@
 .storyExcerpt { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 12px; max-width: 720px; text-align: justify; }
 
 .storyDetails { }
-.storyReadMore { font-size: 12px; font-weight: 700; color: #5C3317; cursor: pointer; list-style: none; }
+.storyReadMore { font-size: 12px; font-weight: 700; color: #800000; cursor: pointer; list-style: none; }
 .storyReadMore::-webkit-details-marker { display: none; }
 .storyReadMore::after { content: ' ↓'; }
 .storyDetails[open] .storyReadMore::after { content: ' ↑'; }
@@ -44,7 +44,7 @@
 .guidelinesTitle { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); margin-bottom: 10px; }
 .guidelinesList { list-style: none; display: flex; flex-direction: column; gap: 7px; }
 .guidelinesList li { font-size: 13px; color: var(--text-muted); padding-left: 14px; position: relative; }
-.guidelinesList li::before { content: '·'; position: absolute; left: 0; color: #5C3317; font-weight: 700; }
+.guidelinesList li::before { content: '·'; position: absolute; left: 0; color: #800000; font-weight: 700; }
 
 .submitFormCol {}
 

@@ -37,8 +37,12 @@ export default async function HomePage() {
       {/* HERO */}
       <section className={styles.hero}>
         <div className={`${styles.heroInner} ${home?.introVideo ? styles.heroWithVideo : ''}`}>
+          <p className={styles.heroEyebrow}>
+            <span className={styles.eyebrowPart}>Government College Ibadan, founded 1929</span>
+            <span className={styles.eyebrowDot}>&nbsp;&middot;&nbsp;</span>
+            <span className={styles.eyebrowPart}>Grier House, founded 1930</span>
+          </p>
           <div className={styles.heroContent}>
-            <p className={styles.heroEyebrow}>Government College Ibadan, founded 1929 &nbsp;&middot;&nbsp; Grier House, founded 1930</p>
             <h1 className={styles.heroTitle}>Grier House Museum<br />&amp; Library</h1>
             <p className={styles.heroDesc}>
               Home of the Grier House Museum &amp; Library, custodian of the history and traditions of Grier House, Government College Ibadan. Explore profiles of notable Griersons, the traditions of the House, and an archive of photographs and videos from the Museum.
