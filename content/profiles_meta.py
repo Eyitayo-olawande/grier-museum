@@ -27,7 +27,7 @@ META = {
                       "Director, Nigerian Horticultural Research Institute", "Lay Reader, St James Cathedral, Ibadan",
                       "National Merit Award (1986)"]),
     "PROFILE AKIN-DEKO": dict(
-        shortName="Akin Deko", surname="Deko", fields=["Politics", "Agriculture", "Public Service"],
+        shortName="Akin-Deko", surname="Deko", fields=["Politics", "Agriculture", "Public Service"],
         distinctions=["Pioneer Grierson, 1930 Set"],
         achievements=["Minister of Agriculture, Western Region (1956–1962)",
                       "First African Chairman, International Cocoa Organization",
@@ -71,7 +71,7 @@ META = {
                       "Senior Civil Servant, Western Region"]),
     "PROFILE BIOBAKU": dict(
         shortName="Saburi Biobaku", surname="Biobaku", fields=["Academia", "Public Service"],
-        fullName="Sabiru Oladeni Biobaku",
+        fullName="Saburi Oladeni Biobaku",
         distinctions=["Vice-Chancellor, University of Lagos"],
         achievements=["Vice-Chancellor, University of Lagos (1966–1971)", "First African Registrar, University of Ibadan",
                       "First Class Degree, Trinity College, Cambridge (1947)", "Ph.D. in History, University of London",

@@ -2,6 +2,7 @@
 # Run this script on the Droplet as root (or with sudo).
 # Usage: bash 01-server-setup.sh
 set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
 
 REPO="https://github.com/Eyitayo-olawande/grier-museum.git"
 BRANCH="phase-a-strapi"

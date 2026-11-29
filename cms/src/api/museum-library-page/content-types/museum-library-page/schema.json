@@ -48,6 +48,13 @@
       "allowedTypes": [
         "videos"
       ]
+    },
+    "sculpturePhotos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }
