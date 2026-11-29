@@ -6,10 +6,10 @@ import type { ArchiveItem, ArchiveType } from '@/lib/content';
 import styles from './ArchiveBrowser.module.css';
 
 export const ERA_LABELS: Record<Era, string> = {
-  Colonial: 'Colonial Era (1930–1947)',
-  'Post-War': 'Post-War Era (1948–1959)',
-  Independence: 'Independence Era (1960–1989)',
-  Modern: 'Modern Era (1990–present)',
+  Pioneer:            'Pioneer Era (1930–1945)',
+  'Pre-Independence': 'Pre-Independence Era (1946–1960)',
+  'Post-Independence':'Post-Independence Era (1961–1980)',
+  Millenial:          'Millenial Era (1981–present)',
 };
 
 const TYPE_COLOURS: Record<ArchiveType, string> = {
