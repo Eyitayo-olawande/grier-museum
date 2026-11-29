@@ -1,4 +1,4 @@
-export type Era = 'Colonial' | 'Post-War' | 'Independence' | 'Modern';
+export type Era = 'Pioneer' | 'Pre-Independence' | 'Post-Independence' | 'Millenial';
 
 export type Field =
   | 'Literature'

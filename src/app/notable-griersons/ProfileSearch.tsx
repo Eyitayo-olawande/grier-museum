@@ -7,10 +7,10 @@ import { profileInitial } from '@/lib/content';
 import styles from './page.module.css';
 
 const ERA_COLOURS: Record<Era, string> = {
-  Colonial:     '#5C3317',
-  'Post-War':   '#4A5568',
-  Independence: '#1B4D2E',
-  Modern:       '#1A365D',
+  Pioneer:            '#5C3317',
+  'Pre-Independence': '#4A5568',
+  'Post-Independence':'#1B4D2E',
+  Millenial:          '#1A365D',
 };
 
 export default function ProfileSearch({ profiles }: { profiles: Profile[] }) {
