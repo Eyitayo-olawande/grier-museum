@@ -7,7 +7,7 @@ import styles from './page.module.css';
 import ArtStrip from '@/components/art/ArtStrip';
 
 const TEAM = [
-  { name: 'Oladele Olusanya',          role: 'Chairman, Grier House History and Traditions Committee', photo: 'oladele-olusanya.jpeg' },
+  { name: 'Oladele Olusanya',          role: 'Content Creator, Writer & Curator, Grier Museum and Website', photo: 'oladele-olusanya.jpeg' },
   { name: 'Oladele Jegede',            role: 'Overseer, Grier Museum & Library',                      photo: 'oladele-jegede.jpeg' },
   { name: 'Gboyega Akin-Deko',         role: 'Grier House Governor',                                  photo: 'gboyega-akin-deko.jpeg' },
   { name: 'Bimbo Akinyemi',            role: 'Deputy Governor, Grier House',                          photo: 'bimbo-akinyemi.jpeg' },
