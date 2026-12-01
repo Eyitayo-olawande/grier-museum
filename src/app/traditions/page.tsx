@@ -118,10 +118,24 @@ export default async function TraditionsPage() {
                 {tradition.era && <p className={styles.cardEra}>{tradition.era}</p>}
                 <p className={styles.cardDesc}>{tradition.description}</p>
 
-                {(tradition.body || tradition.photos.length > 0) && (
+                {(tradition.body || tradition.photos.length > 0 || tradition.audio || tradition.videos.length > 0) && (
                   <details className={styles.details}>
                     <summary className={styles.detailsSummary}>Read more</summary>
                     <div className={styles.detailsBody}>
+                      {tradition.audio && (
+                        <figure className={styles.audio}>
+                          <figcaption className={styles.audioCaption}>
+                            Listen: {tradition.audio.alt || tradition.title}
+                          </figcaption>
+                          <audio src={tradition.audio.url} controls preload="metadata" className={styles.audioPlayer} />
+                        </figure>
+                      )}
+                      {tradition.videos.map((video) => (
+                        <figure key={video.url} className={styles.audio}>
+                          <figcaption className={styles.audioCaption}>Watch: {video.alt || tradition.title}</figcaption>
+                          <video src={`${video.url}#t=0.5`} controls preload="metadata" playsInline className={styles.audioPlayer} />
+                        </figure>
+                      ))}
                       <Prose markdown={tradition.body} />
                       {tradition.photos.length > 0 && (
                         <div className={styles.tradPhotos}>
