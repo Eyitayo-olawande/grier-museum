@@ -55,6 +55,13 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "trophyPhotos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

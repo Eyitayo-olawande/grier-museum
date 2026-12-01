@@ -325,15 +325,17 @@ export interface MuseumPage {
   creatingTheMuseumTitle: string;
   creatingTheMuseumMedia: Media[];
   sculpturePhotos: Media[];
+  trophyPhotos: Media[];
 }
 
 export const getMuseumPage = once(async () => {
   const raw = await single<
-    Omit<MuseumPage, 'galleryImages' | 'creatingTheMuseumMedia' | 'introVideos' | 'sculpturePhotos'> & {
+    Omit<MuseumPage, 'galleryImages' | 'creatingTheMuseumMedia' | 'introVideos' | 'sculpturePhotos' | 'trophyPhotos'> & {
       introVideos: StrapiMedia[] | null;
       galleryImages: StrapiMedia[] | null;
       creatingTheMuseumMedia: StrapiMedia[] | null;
       sculpturePhotos: StrapiMedia[] | null;
+      trophyPhotos: StrapiMedia[] | null;
     }
   >('api::museum-library-page.museum-library-page', 'museum-library-page');
   return raw
@@ -343,6 +345,7 @@ export const getMuseumPage = once(async () => {
         galleryImages: toMediaList(raw.galleryImages),
         creatingTheMuseumMedia: toMediaList(raw.creatingTheMuseumMedia),
         sculpturePhotos: toMediaList(raw.sculpturePhotos),
+        trophyPhotos: toMediaList(raw.trophyPhotos),
       }
     : null;
 });

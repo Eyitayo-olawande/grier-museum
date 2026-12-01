@@ -145,6 +145,29 @@ export default async function MuseumLibraryPage() {
         </section>
       )}
 
+      {/* CUPS & TROPHIES */}
+      {museum && museum.trophyPhotos.length > 0 && (
+        <section className={styles.collections} id="cups-trophies">
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>Cups &amp; Trophies</h2>
+              <p className={styles.sectionDesc}>Trophies and cups on permanent display at the Grier House Museum.</p>
+            </div>
+            <div className={styles.sculptureGrid}>
+              {museum.trophyPhotos.map((m) => (
+                <figure key={m.url} className={styles.sculptureItem}>
+                  <a href={m.url} target="_blank" rel="noopener" className={styles.sculptureImgWrap}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.thumb} alt={m.alt} loading="lazy" className={styles.sculpturePhoto} />
+                  </a>
+                  {m.alt && <figcaption className={styles.sculptureCaption}>{m.alt}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ORIGINAL ART WORKS FROM THE MUSEUM */}
       <ArtStrip start={1} />
 
