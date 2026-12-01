@@ -105,7 +105,7 @@ export default async function ContactPage() {
 
               {contact && contact.officers.length > 0 && (
                 <div className={styles.infoBox}>
-                  <h3 className={styles.infoTitle}>Officers</h3>
+                  <h3 className={styles.infoTitle}>Website Coordinators</h3>
                   <ul className={styles.officers}>
                     {contact.officers.map((o) => (
                       <li key={o.name}>
@@ -129,7 +129,7 @@ export default async function ContactPage() {
             <div className={styles.teamRule} aria-hidden="true" />
             <div className={styles.teamTitleBlock}>
               <p className={styles.teamEyebrow}>Grier Museum and Library</p>
-              <h2 id="team-heading" className={styles.teamTitle}>Management Team</h2>
+              <h2 id="team-heading" className={styles.teamTitle}>Grier Museum &amp; Library Management Team</h2>
             </div>
             <div className={styles.teamRule} aria-hidden="true" />
           </header>

@@ -98,7 +98,7 @@ export default async function TraditionsPage() {
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>All Traditions</h2>
-            <p className={styles.sectionDesc}>{traditions.length} traditions of Grier House</p>
+            <p className={styles.sectionDesc}>{rest.length} traditions of Grier House</p>
           </div>
 
           <div className={styles.grid}>
