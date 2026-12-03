@@ -21,6 +21,22 @@
 .summary { font-size: 15px; line-height: 1.7; color: var(--text); margin-bottom: 10px; text-align: justify; }
 .details { margin-top: 6px; }
 .readMore { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--crimson); margin-bottom: 12px; }
+
+/* Newsletter sub-article cards */
+.articles { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
+.subArticle {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+.subArticle:last-child { border-bottom: 1px solid var(--border); }
+.subTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--crimson-dark);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.subExcerpt { font-size: 14px; line-height: 1.65; color: var(--text-muted); margin-bottom: 6px; }
 .pdf { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 800; color: var(--crimson); }
 
 @media (max-width: 767px) {

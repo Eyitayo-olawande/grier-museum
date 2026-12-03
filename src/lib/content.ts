@@ -391,6 +391,12 @@ export const getArtworks = once(async () =>
 
 /* One entry on a publication page: Mustard Seed issue, newsletter issue,
    House Governor post or story. Pages show nothing until entries are published. */
+export interface SubArticle {
+  title: string;
+  excerpt: string | null;
+  body: string;
+}
+
 export interface PublicationEntry {
   key: string;
   title: string;
@@ -399,6 +405,8 @@ export interface PublicationEntry {
   summary: string | null;
   /* Markdown */
   body: string | null;
+  /* For newsletter issues: individual articles parsed from the body */
+  articles?: SubArticle[];
   image?: Media;
   pdfUrl?: string;
 }
@@ -410,6 +418,21 @@ const MONTH_NUM: Record<string, number> = {
   January: 1, February: 2, March: 3, April: 4, May: 5, June: 6,
   July: 7, August: 8, September: 9, October: 10, November: 11, December: 12,
 };
+
+function parseNewsletterSections(body: string | null): SubArticle[] | null {
+  if (!body) return null;
+  const parts = body.split(/\n---\n/).map((s) => s.trim()).filter(Boolean);
+  if (parts.length <= 1) return null;
+  return parts.map((section) => {
+    const headingMatch = section.match(/^##\s+(.+)\n([\s\S]*)$/);
+    if (headingMatch) {
+      const title = headingMatch[1].trim();
+      const content = headingMatch[2].trim();
+      return { title, excerpt: bodyExcerpt(content), body: content };
+    }
+    return { title: 'News Summary', excerpt: bodyExcerpt(section), body: section };
+  });
+}
 
 function bodyExcerpt(body: string | null, maxLen = 220): string | null {
   if (!body) return null;
@@ -456,15 +479,19 @@ export const getNewsletterIssues = once(async () =>
       'newsletter-issues'
     )
   )
-    .map((i) => ({
-      sortKey: String(i.year ?? 0).padStart(4, '0') + String(MONTH_NUM[i.season ?? ''] ?? 0).padStart(2, '0'),
-      key: i.slug,
-      title: i.headline,
-      meta: [i.season, i.year ? String(i.year) : null].filter((m): m is string => Boolean(m)),
-      summary: bodyExcerpt(i.body),
-      body: i.body,
-      pdfUrl: toMedia(i.pdf)?.url,
-    }))
+    .map((i) => {
+      const articles = parseNewsletterSections(i.body) ?? undefined;
+      return {
+        sortKey: String(i.year ?? 0).padStart(4, '0') + String(MONTH_NUM[i.season ?? ''] ?? 0).padStart(2, '0'),
+        key: i.slug,
+        title: i.headline,
+        meta: [i.season, i.year ? String(i.year) : null].filter((m): m is string => Boolean(m)),
+        summary: articles ? null : bodyExcerpt(i.body),
+        body: articles ? null : i.body,
+        articles,
+        pdfUrl: toMedia(i.pdf)?.url,
+      };
+    })
     .sort(byNewest)
     .map<PublicationEntry>(strip)
 );
