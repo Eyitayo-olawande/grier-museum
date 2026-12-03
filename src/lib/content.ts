@@ -406,6 +406,28 @@ export interface PublicationEntry {
 const byNewest = (a: { sortKey: string }, b: { sortKey: string }) => b.sortKey.localeCompare(a.sortKey);
 const strip = <T extends { sortKey: string }>({ sortKey: _s, ...rest }: T) => rest;
 
+const MONTH_NUM: Record<string, number> = {
+  January: 1, February: 2, March: 3, April: 4, May: 5, June: 6,
+  July: 7, August: 8, September: 9, October: 10, November: 11, December: 12,
+};
+
+function bodyExcerpt(body: string | null, maxLen = 220): string | null {
+  if (!body) return null;
+  const plain = body
+    .replace(/^#+\s+/gm, '')
+    .replace(/\*{1,3}([^*]+)\*{1,3}/g, '$1')
+    .replace(/^[-*]\s+/gm, '')
+    .replace(/^\d+\.\s+/gm, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/^[-_]{3,}\s*$/gm, '')
+    .replace(/\n{2,}/g, ' ')
+    .replace(/\n/g, ' ')
+    .trim();
+  if (plain.length <= maxLen) return plain;
+  const cut = plain.lastIndexOf(' ', maxLen);
+  return plain.slice(0, cut > 0 ? cut : maxLen) + '…';
+}
+
 export const getMustardSeedIssues = once(async () =>
   (
     await collection<{
@@ -435,11 +457,11 @@ export const getNewsletterIssues = once(async () =>
     )
   )
     .map((i) => ({
-      sortKey: String(i.year ?? 0).padStart(4, '0') + (i.season ?? ''),
+      sortKey: String(i.year ?? 0).padStart(4, '0') + String(MONTH_NUM[i.season ?? ''] ?? 0).padStart(2, '0'),
       key: i.slug,
       title: i.headline,
       meta: [i.season, i.year ? String(i.year) : null].filter((m): m is string => Boolean(m)),
-      summary: null,
+      summary: bodyExcerpt(i.body),
       body: i.body,
       pdfUrl: toMedia(i.pdf)?.url,
     }))
@@ -462,7 +484,7 @@ export const getDeskPosts = once(async () =>
       key: p.slug,
       title: p.title,
       meta: [longDate(p.date), p.author].filter((m): m is string => Boolean(m)),
-      summary: null,
+      summary: bodyExcerpt(p.body),
       body: p.body,
       image: toMedia(p.photo),
     }))
